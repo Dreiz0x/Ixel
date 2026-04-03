@@ -1,0 +1,16 @@
+build:
+  maxIssues: 0
+
+complexity:
+  LongMethod:
+    threshold: 60
+  LongParameterList:
+    functionThreshold: 8
+  TooManyFunctions:
+    thresholdInFiles: 20
+
+style:
+  MagicNumber:
+    ignoreNumbers: ['-1', '0', '1', '2', '100']
+  MaxLineLength:
+    maxLineLength: 140

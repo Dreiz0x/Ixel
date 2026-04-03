@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ixel-api
+    ports:
+      - "8080:8080"
+    volumes:
+      - ixel-data:/data
+      # Mount local repos so IXEL can index them
+      # Add your repos here:
+      # - /path/to/your/project:/repos/my-project:ro
+    environment:
+      - IXEL_PORT=8080
+      - IXEL_DB_PATH=/data/ixel.db
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  ixel-data:
+    driver: local

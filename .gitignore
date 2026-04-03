@@ -1,0 +1,36 @@
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
+
+# IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+.DS_Store
+
+# Android
+local.properties
+*.jks
+*.keystore
+keystore.jks
+
+# Secrets
+*.env
+.env.local
+local.properties
+
+# IXEL runtime
+ixel.db
+ixel.db-shm
+ixel.db-wal
+/data/
+
+# Logs
+*.log
+logs/
+
+# Generated
+**/generated/
